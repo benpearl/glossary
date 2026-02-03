@@ -301,6 +301,45 @@
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
 
+        /* Tooltip on hover */
+        .term-card { position: relative; }
+        .term-card-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            width: 280px;
+            background: var(--pearl-text);
+            color: var(--pearl-white);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 200ms ease;
+            z-index: 50;
+            pointer-events: none;
+        }
+        .term-card-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: var(--pearl-text);
+        }
+        .term-card:hover .term-card-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-12px);
+        }
+        @media (max-width: 768px) {
+            .term-card-tooltip { display: none; }
+        }
+
         /* CTA */
         .cta-section { 
             background: linear-gradient(180deg, var(--pearl-bg) 0%, var(--pearl-bg-footer) 100%);
@@ -474,27 +513,33 @@
                 </div>
                 <div class="terms-grid" role="list">
                     <a href="pearl_glossary_abscess.html" class="term-card">
-                        <div class="term-card-title">Abscess <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A pocket of pus caused by bacterial infection, typically forming at the root tip or gum tissue.</span>
+                        <div class="term-card-title">Abscess  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A pocket of pus caused by bacterial infection, typically forming at the root tip or gum tissue.</p>
                     </a>
                     <a href="pearl_glossary_alveolar_bone.html" class="term-card">
-                        <div class="term-card-title">Alveolar Bone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">The specialized bone of the jaw that surrounds and supports the tooth roots.</span>
+                        <div class="term-card-title">Alveolar Bone  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">The specialized bone of the jaw that surrounds and supports the tooth roots.</p>
                     </a>
                     <a href="pearl_glossary_amalgam.html" class="term-card">
-                        <div class="term-card-title">Amalgam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A durable silver-colored filling material made from metals including silver, tin, copper, and mercury.</span>
+                        <div class="term-card-title">Amalgam  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A durable silver-colored filling material made from metals including silver, tin, copper, and mercury.</p>
                     </a>
                     <a href="pearl_glossary_anesthesia.html" class="term-card">
-                        <div class="term-card-title">Anesthesia (Local) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Medication injected near nerves to temporarily block pain sensation in the mouth.</span>
+                        <div class="term-card-title">Anesthesia (Local)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Medication injected near nerves to temporarily block pain sensation in the mouth.</p>
                     </a>
                     <a href="pearl_glossary_apicoectomy.html" class="term-card">
-                        <div class="term-card-title">Apicoectomy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A surgical procedure that removes the tip of a tooth root along with infected tissue.</span>
+                        <div class="term-card-title">Apicoectomy  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A surgical procedure that removes the tip of a tooth root along with infected tissue.</p>
                     </a>
                     <a href="pearl_glossary_attrition.html" class="term-card">
-                        <div class="term-card-title">Attrition <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">The gradual wearing away of tooth enamel from tooth-to-tooth contact.</span>
+                        <div class="term-card-title">Attrition  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">The gradual wearing away of tooth enamel from tooth-to-tooth contact.</p>
                     </a>
                 </div>
@@ -507,31 +552,38 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_bicuspid.html" class="term-card">
-                        <div class="term-card-title">Bicuspid (Premolar) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Teeth between the canines and molars, featuring two cusps for crushing food.</span>
+                        <div class="term-card-title">Bicuspid (Premolar)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Teeth between the canines and molars, featuring two cusps for crushing food.</p>
                     </a>
                     <a href="pearl_glossary_bitewing.html" class="term-card">
-                        <div class="term-card-title">Bitewing Radiograph <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A dental X-ray capturing the crowns of upper and lower teeth simultaneously.</span>
+                        <div class="term-card-title">Bitewing Radiograph  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A dental X-ray capturing the crowns of upper and lower teeth simultaneously.</p>
                     </a>
                     <a href="pearl_glossary_bleaching.html" class="term-card">
-                        <div class="term-card-title">Bleaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A cosmetic procedure using peroxide-based agents to lighten tooth color.</span>
+                        <div class="term-card-title">Bleaching  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A cosmetic procedure using peroxide-based agents to lighten tooth color.</p>
                     </a>
                     <a href="pearl_glossary_bonding.html" class="term-card">
-                        <div class="term-card-title">Bonding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Using tooth-colored composite resin to repair chips, close gaps, or reshape teeth.</span>
+                        <div class="term-card-title">Bonding  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Using tooth-colored composite resin to repair chips, close gaps, or reshape teeth.</p>
                     </a>
                     <a href="pearl_glossary_braces.html" class="term-card">
-                        <div class="term-card-title">Braces <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Orthodontic appliances with brackets bonded to teeth and connected by wires.</span>
+                        <div class="term-card-title">Braces  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Orthodontic appliances with brackets bonded to teeth and connected by wires.</p>
                     </a>
                     <a href="pearl_glossary_bridge.html" class="term-card">
-                        <div class="term-card-title">Bridge <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A fixed prosthesis replacing missing teeth by anchoring to adjacent teeth or implants.</span>
+                        <div class="term-card-title">Bridge  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A fixed prosthesis replacing missing teeth by anchoring to adjacent teeth or implants.</p>
                     </a>
                     <a href="pearl_glossary_bruxism.html" class="term-card">
-                        <div class="term-card-title">Bruxism <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Habitual grinding or clenching of teeth, often occurring during sleep.</span>
+                        <div class="term-card-title">Bruxism  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Habitual grinding or clenching of teeth, often occurring during sleep.</p>
                     </a>
                 </div>
@@ -544,39 +596,48 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_calculus.html" class="term-card">
-                        <div class="term-card-title">Calculus (Tartar) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Hardite deposits of mineralized dental plaque firmly attached to teeth.</span>
+                        <div class="term-card-title">Calculus (Tartar)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Hardite deposits of mineralized dental plaque firmly attached to teeth.</p>
                     </a>
                     <a href="pearl_glossary_canine.html" class="term-card">
-                        <div class="term-card-title">Canine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Pointed teeth at the corners of the dental arch, designed for tearing food.</span>
+                        <div class="term-card-title">Canine  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Pointed teeth at the corners of the dental arch, designed for tearing food.</p>
                     </a>
                     <a href="pearl_glossary_caries.html" class="term-card">
-                        <div class="term-card-title">Caries (Cavities) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Tooth decay caused by acid-producing bacteria that dissolve enamel and dentin.</span>
+                        <div class="term-card-title">Caries (Cavities)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Tooth decay caused by acid-producing bacteria that dissolve enamel and dentin.</p>
                     </a>
                     <a href="pearl_glossary_cavity.html" class="term-card">
-                        <div class="term-card-title">Cavity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A hole in a tooth caused by decay, requiring a filling or restoration to repair.</span>
+                        <div class="term-card-title">Cavity  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A hole in a tooth caused by decay, requiring a filling or restoration to repair.</p>
                     </a>
                     <a href="pearl_glossary_cementum.html" class="term-card">
-                        <div class="term-card-title">Cementum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Thin calcified tissue covering the tooth root, anchoring the periodontal ligament.</span>
+                        <div class="term-card-title">Cementum  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Thin calcified tissue covering the tooth root, anchoring the periodontal ligament.</p>
                     </a>
                     <a href="pearl_glossary_cleaning.html" class="term-card">
-                        <div class="term-card-title">Cleaning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Professional procedure removing plaque, calculus, and stains from teeth.</span>
+                        <div class="term-card-title">Cleaning  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Professional procedure removing plaque, calculus, and stains from teeth.</p>
                     </a>
                     <a href="pearl_glossary_composite.html" class="term-card">
-                        <div class="term-card-title">Composite <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Tooth-colored filling material made of resin and glass particles.</span>
+                        <div class="term-card-title">Composite  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Tooth-colored filling material made of resin and glass particles.</p>
                     </a>
                     <a href="pearl_glossary_crown.html" class="term-card">
-                        <div class="term-card-title">Crown <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A tooth-shaped cap covering a damaged tooth, restoring shape and strength.</span>
+                        <div class="term-card-title">Crown  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A tooth-shaped cap covering a damaged tooth, restoring shape and strength.</p>
                     </a>
                     <a href="pearl_glossary_cusp.html" class="term-card">
-                        <div class="term-card-title">Cusp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Pointed projections on the chewing surfaces of premolars and molars.</span>
+                        <div class="term-card-title">Cusp  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Pointed projections on the chewing surfaces of premolars and molars.</p>
                     </a>
                 </div>
@@ -589,19 +650,23 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_deciduous.html" class="term-card">
-                        <div class="term-card-title">Deciduous Teeth <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">The first set of 20 teeth in children, also called primary or baby teeth.</span>
+                        <div class="term-card-title">Deciduous Teeth  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">The first set of 20 teeth in children, also called primary or baby teeth.</p>
                     </a>
                     <a href="pearl_glossary_dentin.html" class="term-card">
-                        <div class="term-card-title">Dentin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Calcified tissue forming the bulk of a tooth beneath enamel and cementum.</span>
+                        <div class="term-card-title">Dentin  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Calcified tissue forming the bulk of a tooth beneath enamel and cementum.</p>
                     </a>
                     <a href="pearl_glossary_denture.html" class="term-card">
-                        <div class="term-card-title">Denture <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A removable prosthesis replacing some or all missing teeth.</span>
+                        <div class="term-card-title">Denture  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A removable prosthesis replacing some or all missing teeth.</p>
                     </a>
                     <a href="pearl_glossary_dry_socket.html" class="term-card">
-                        <div class="term-card-title">Dry Socket <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Painful complication after extraction where the blood clot is lost.</span>
+                        <div class="term-card-title">Dry Socket  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Painful complication after extraction where the blood clot is lost.</p>
                     </a>
                 </div>
@@ -614,19 +679,23 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_enamel.html" class="term-card">
-                        <div class="term-card-title">Enamel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">The hard, white outer layer of the tooth crown—the hardest substance in the body.</span>
+                        <div class="term-card-title">Enamel  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">The hard, white outer layer of the tooth crown—the hardest substance in the body.</p>
                     </a>
                     <a href="pearl_glossary_endodontics.html" class="term-card">
-                        <div class="term-card-title">Endodontics <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Dental specialty focused on treating the dental pulp and root tissues.</span>
+                        <div class="term-card-title">Endodontics  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Dental specialty focused on treating the dental pulp and root tissues.</p>
                     </a>
                     <a href="pearl_glossary_eruption.html" class="term-card">
-                        <div class="term-card-title">Eruption <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">The natural process by which teeth emerge through the gums.</span>
+                        <div class="term-card-title">Eruption  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">The natural process by which teeth emerge through the gums.</p>
                     </a>
                     <a href="pearl_glossary_extraction.html" class="term-card">
-                        <div class="term-card-title">Extraction <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Surgical removal of a tooth from its socket in the jawbone.</span>
+                        <div class="term-card-title">Extraction  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Surgical removal of a tooth from its socket in the jawbone.</p>
                     </a>
                 </div>
@@ -639,15 +708,18 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_filling.html" class="term-card">
-                        <div class="term-card-title">Filling <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A restoration repairing tooth structure lost to decay, fracture, or wear.</span>
+                        <div class="term-card-title">Filling  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A restoration repairing tooth structure lost to decay, fracture, or wear.</p>
                     </a>
                     <a href="pearl_glossary_fissure.html" class="term-card">
-                        <div class="term-card-title">Fissure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Narrow grooves on the chewing surfaces of molars and premolars.</span>
+                        <div class="term-card-title">Fissure  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Narrow grooves on the chewing surfaces of molars and premolars.</p>
                     </a>
                     <a href="pearl_glossary_fluoride.html" class="term-card">
-                        <div class="term-card-title">Fluoride <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A mineral that strengthens enamel and prevents cavities.</span>
+                        <div class="term-card-title">Fluoride  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A mineral that strengthens enamel and prevents cavities.</p>
                     </a>
                 </div>
@@ -660,19 +732,23 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_gingiva.html" class="term-card">
-                        <div class="term-card-title">Gingiva <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Soft tissue surrounding and protecting teeth and bone—the gums.</span>
+                        <div class="term-card-title">Gingiva  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Soft tissue surrounding and protecting teeth and bone—the gums.</p>
                     </a>
                     <a href="pearl_glossary_gingivitis.html" class="term-card">
-                        <div class="term-card-title">Gingivitis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Gum inflammation from plaque accumulation—reversible with treatment.</span>
+                        <div class="term-card-title">Gingivitis  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Gum inflammation from plaque accumulation—reversible with treatment.</p>
                     </a>
                     <a href="pearl_glossary_graft_bone.html" class="term-card">
-                        <div class="term-card-title">Graft (Bone) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Material placed to augment or regenerate jawbone.</span>
+                        <div class="term-card-title">Graft (Bone)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Material placed to augment or regenerate jawbone.</p>
                     </a>
                     <a href="pearl_glossary_graft_gingival.html" class="term-card">
-                        <div class="term-card-title">Graft (Gingival) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Soft tissue transplanted to cover exposed roots from recession.</span>
+                        <div class="term-card-title">Graft (Gingival)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Soft tissue transplanted to cover exposed roots from recession.</p>
                     </a>
                 </div>
@@ -685,15 +761,18 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_impaction.html" class="term-card">
-                        <div class="term-card-title">Impaction <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">When a tooth fails to fully emerge into its proper position.</span>
+                        <div class="term-card-title">Impaction  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">When a tooth fails to fully emerge into its proper position.</p>
                     </a>
                     <a href="pearl_glossary_implant.html" class="term-card">
-                        <div class="term-card-title">Implant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A titanium post surgically placed to serve as an artificial tooth root.</span>
+                        <div class="term-card-title">Implant  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A titanium post surgically placed to serve as an artificial tooth root.</p>
                     </a>
                     <a href="pearl_glossary_inlay.html" class="term-card">
-                        <div class="term-card-title">Inlay <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">A custom filling fabricated in a laboratory that fits within tooth cusps.</span>
+                        <div class="term-card-title">Inlay  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">A custom filling fabricated in a laboratory that fits within tooth cusps.</p>
                     </a>
                 </div>
@@ -706,7 +785,8 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_lesion.html" class="term-card">
-                        <div class="term-card-title">Lesion <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Any abnormal change in tissue requiring evaluation and diagnosis.</span>
+                        <div class="term-card-title">Lesion  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Any abnormal change in tissue requiring evaluation and diagnosis.</p>
                     </a>
                 </div>
@@ -719,7 +799,8 @@
                 </div>
                 <div class="terms-grid">
                     <a href="pearl_glossary_tx.html" class="term-card">
-                        <div class="term-card-title">Tx (Treatment) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+                        <span class="term-card-tooltip">Standard dental abbreviation for "treatment" used in charts, treatment plans, and clinical documentation.</span>
+                        <div class="term-card-title">Tx (Treatment)  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
                         <p class="term-card-def">Standard dental abbreviation for "treatment" used in charts, treatment plans, and clinical documentation.</p>
                     </a>
                 </div>
